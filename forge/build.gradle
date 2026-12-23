@@ -1,0 +1,85 @@
+plugins {
+    id 'com.gradleup.shadow'
+}
+
+sourceSets {
+    clientTest {
+        java.srcDir rootProject.file('common/src/clientTest/java')
+        compileClasspath += main.compileClasspath + main.output
+        runtimeClasspath += main.runtimeClasspath + main.output
+    }
+}
+
+loom {
+    forge {
+        mixinConfig "resource_reload_guard.mixins.json"
+    }
+    mods {
+        resource_reload_guard {
+            sourceSet sourceSets.main
+            sourceSet project(':common').sourceSets.main
+        }
+        resource_reload_guard_client_test {
+            sourceSet sourceSets.clientTest
+        }
+    }
+    runs {
+        clientSelfTest {
+            client()
+            name = 'Forge Client Self-Test'
+            source(sourceSets.clientTest)
+            vmArg '-Dresource_reload_guard.selfTest=true'
+            runDir 'run-client-test'
+        }
+    }
+}
+
+tasks.matching { it.name == 'runClientSelfTest' }.configureEach {
+    javaLauncher = javaToolchains.launcherFor {
+        languageVersion = JavaLanguageVersion.of(11)
+    }
+}
+
+architectury {
+    platformSetupLoomIde()
+    forge()
+}
+
+configurations {
+    common {
+        canBeResolved = true
+        canBeConsumed = false
+    }
+    compileClasspath.extendsFrom common
+    runtimeClasspath.extendsFrom common
+    developmentForge.extendsFrom common
+
+    shadowBundle {
+        canBeResolved = true
+        canBeConsumed = false
+    }
+}
+
+dependencies {
+    forge "net.minecraftforge:forge:$rootProject.forge_version"
+
+    common(project(path: ':common', configuration: 'namedElements')) { transitive = false }
+    shadowBundle project(path: ':common', configuration: 'transformProductionForge')
+}
+
+processResources {
+    inputs.property 'version', project.version
+
+    filesMatching('META-INF/mods.toml') {
+        expand version: inputs.properties.version
+    }
+}
+
+shadowJar {
+    configurations = [project.configurations.shadowBundle]
+    archiveClassifier = 'dev-shadow'
+}
+
+remapJar {
+    inputFile.set shadowJar.archiveFile
+}

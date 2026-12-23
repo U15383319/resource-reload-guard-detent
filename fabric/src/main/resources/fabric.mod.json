@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "resource_reload_guard",
+  "version": "${version}",
+  "name": "Resource Reload Guard: Detent",
+  "description": "Guards expensive client resource reloads triggered by user actions. Minecraft 1.16.5 port based on Resource Reload Guard by LiquidCatMofu.",
+  "authors": [
+    "U15383319"
+  ],
+  "contributors": [
+    "LiquidCatMofu (Original author)"
+  ],
+  "contact": {
+    "homepage": "https://github.com/U15383319/resource-reload-guard-detent",
+    "sources": "https://github.com/U15383319/resource-reload-guard-detent",
+    "issues": "https://github.com/U15383319/resource-reload-guard-detent/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/resource_reload_guard/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.liquidcatmofu.resourcereloadguard.fabric.ResourceReloadGuardFabricClient"
+    ]
+  },
+  "mixins": [
+    "resource_reload_guard.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.14.21",
+    "minecraft": "1.16.5",
+    "java": ">=8",
+    "fabric": "*"
+  }
+}

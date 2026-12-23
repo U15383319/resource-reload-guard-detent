@@ -1,0 +1,23 @@
+{
+  "required": true,
+  "package": "dev.liquidcatmofu.resourcereloadguard.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "minVersion": "0.8",
+  "client": [
+    "KeyboardHandlerMixin",
+    "MinecraftMixin",
+    "PackSelectionScreenMixin",
+    "LanguageSelectScreenMixin",
+    "LanguageEntryMixin",
+    "accessor.ButtonAccessor",
+    "accessor.PackSelectionScreenAccessor",
+    "accessor.PackSelectionModelAccessor",
+    "accessor.OptionsSubScreenAccessor",
+    "accessor.LanguageSelectScreenAccessor"
+  ],
+  "mixins": [
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

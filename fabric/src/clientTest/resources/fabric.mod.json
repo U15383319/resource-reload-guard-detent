@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "resource_reload_guard_client_test",
+  "version": "0.1.0",
+  "name": "Resource Reload Guard Client Self-Test",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.liquidcatmofu.resourcereloadguard.fabric.test.ClientSelfTestFabric"
+    ]
+  },
+  "depends": {
+    "resource_reload_guard": "*"
+  }
+}

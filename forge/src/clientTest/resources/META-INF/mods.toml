@@ -1,0 +1,11 @@
+modLoader = "javafml"
+loaderVersion = "[36,)"
+license = "MIT"
+
+[[mods]]
+modId = "resource_reload_guard_client_test"
+version = "0.1.0"
+displayName = "Resource Reload Guard Client Self-Test"
+description = '''
+Automated client verification harness for Resource Reload Guard.
+'''
