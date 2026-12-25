@@ -68,11 +68,10 @@ public final class ReloadGuardScreen extends Screen {
             } else if (safeFocus == null) {
                 safeFocus = button;
             }
-            addButton(button);
+            addRenderableWidget(button);
         }
         if (safeFocus != null) {
-            setFocused(safeFocus);
-            safeFocus.changeFocus(true);
+            setInitialFocus(safeFocus);
         }
     }
 
@@ -113,9 +112,9 @@ public final class ReloadGuardScreen extends Screen {
     }
 
     @Override
-    public String getNarrationMessage() {
+    public Component getNarrationMessage() {
         return new TextComponent("").append(title).append(". ")
             .append(new TranslatableComponent("resource_reload_guard.screen.narration")).append(". ")
-            .append(new TranslatableComponent("resource_reload_guard.screen.config_hint")).getString();
+            .append(new TranslatableComponent("resource_reload_guard.screen.config_hint"));
     }
 }

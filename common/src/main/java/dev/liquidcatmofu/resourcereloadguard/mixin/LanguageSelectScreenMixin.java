@@ -23,11 +23,11 @@ import net.minecraft.client.gui.screens.LanguageSelectScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.language.LanguageInfo;
 import net.minecraft.client.resources.language.LanguageManager;
+import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextComponent;
 import net.minecraft.network.chat.TranslatableComponent;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -35,7 +35,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(LanguageSelectScreen.class)
 abstract class LanguageSelectScreenMixin {
-    @Shadow private Button doneButton;
     @Unique private String resourceReloadGuard$pendingCode;
 
     @SuppressWarnings({"rawtypes", "unchecked"})
@@ -53,6 +52,7 @@ abstract class LanguageSelectScreenMixin {
                 }
             }
         }
+        Button doneButton = resourceReloadGuard$findDoneButton();
         if (doneButton != null) {
             ButtonAccessor buttonAccessor = (ButtonAccessor) (Object) doneButton;
             Button.OnPress existing = buttonAccessor.resourceReloadGuard$getOnPress();
@@ -60,6 +60,21 @@ abstract class LanguageSelectScreenMixin {
                 buttonAccessor.resourceReloadGuard$setOnPress(new GuardedButtonOnPress(existing, this::resourceReloadGuard$guardLanguage));
             }
         }
+    }
+
+    @Unique
+    private Button resourceReloadGuard$findDoneButton() {
+        Button fallback = null;
+        for (Object child : ((Screen) (Object) this).children()) {
+            if (child instanceof Button) {
+                Button candidate = (Button) child;
+                if (CommonComponents.GUI_DONE.equals(candidate.getMessage())) {
+                    return candidate;
+                }
+                fallback = candidate;
+            }
+        }
+        return fallback;
     }
 
     @Unique

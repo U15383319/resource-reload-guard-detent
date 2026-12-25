@@ -71,7 +71,7 @@ public final class ReloadGuardClient {
 
     public static void toast(String key) {
         Minecraft minecraft = Minecraft.getInstance();
-        SystemToast.add(minecraft.getToasts(), SystemToast.SystemToastIds.TUTORIAL_HINT,
+        SystemToast.add(minecraft.getToasts(), SystemToast.SystemToastIds.PERIODIC_NOTIFICATION,
             new TranslatableComponent("resource_reload_guard.toast.title"), new TranslatableComponent(key));
     }
 }

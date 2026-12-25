@@ -29,8 +29,9 @@ import net.minecraft.client.gui.screens.VideoSettingsScreen;
 import net.minecraft.client.gui.screens.packs.PackSelectionModel;
 import net.minecraft.client.gui.screens.packs.PackSelectionScreen;
 import net.minecraft.client.resources.language.LanguageInfo;
+import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.TextComponent;
-import net.minecraft.network.chat.TranslatableComponent;
+import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackRepository;
 import org.lwjgl.glfw.GLFW;
@@ -225,7 +226,7 @@ public final class ClientSelfTestRunner {
 
             // 4. Non-resource-pack PackSelectionScreen (e.g., Data Packs) must pass through untouched!
             final boolean[] committed = {false};
-            PackRepository dummyDataPackRepo = new PackRepository();
+            PackRepository dummyDataPackRepo = new PackRepository(PackType.SERVER_DATA);
             PackSelectionScreen dataPackScreen = new PackSelectionScreen(
                 title, dummyDataPackRepo, r -> committed[0] = true,
                 new File(minecraft.gameDirectory, "datapacks"), new TextComponent("Data Packs"));
@@ -250,8 +251,8 @@ public final class ClientSelfTestRunner {
             // 1. Unchanged language -> Done closes directly without guard or reload.
             LanguageSelectScreen screen = new LanguageSelectScreen(title, minecraft.options, minecraft.getLanguageManager());
             minecraft.setScreen(screen);
-            Button doneButton = getField(LanguageSelectScreen.class, screen, "doneButton");
-            check(doneButton != null, "LanguageSelectScreen.doneButton must not be null");
+            Button doneButton = findLanguageDoneButton(screen);
+            check(doneButton != null, "LanguageSelectScreen Done button must not be null");
             doneButton.onPress();
             check(minecraft.screen == title, "Unchanged language Done should return directly to TitleScreen");
             check(!ReloadGuardState.INSTANCE.globalReloadInProgress(), "Unchanged language must not reload");
@@ -282,7 +283,8 @@ public final class ClientSelfTestRunner {
             check(targetEntry != null && targetCode != null, "Expected another language entry besides " + origSelected.getCode());
             list.setSelected((ObjectSelectionList.Entry) targetEntry);
 
-            Button editingDone = getField(LanguageSelectScreen.class, editing, "doneButton");
+            Button editingDone = findLanguageDoneButton(editing);
+            check(editingDone != null, "Editing LanguageSelectScreen Done button must not be null");
             editingDone.onPress();
             check(minecraft.screen instanceof ReloadGuardScreen, "Changed language must open ReloadGuardScreen");
             List<Button> buttons = getButtons((ReloadGuardScreen) minecraft.screen);
@@ -305,7 +307,8 @@ public final class ClientSelfTestRunner {
                 "Pending language code must be restored after Back to languages");
 
             // Click Done again -> Apply on next launch
-            Button restoredDone = getField(LanguageSelectScreen.class, editing, "doneButton");
+            Button restoredDone = findLanguageDoneButton(editing);
+            check(restoredDone != null, "Restored LanguageSelectScreen Done button must not be null");
             restoredDone.onPress();
             check(minecraft.screen instanceof ReloadGuardScreen, "Second Done should open ReloadGuardScreen");
             getButtons((ReloadGuardScreen) minecraft.screen).get(1).onPress(); // Apply on next launch
@@ -369,12 +372,24 @@ public final class ClientSelfTestRunner {
         }
     }
 
-    @SuppressWarnings("unchecked")
-    private static List<Button> getButtons(Screen screen) throws Exception {
-        List<AbstractWidget> widgets = getField(Screen.class, screen, "buttons");
+    private static Button findLanguageDoneButton(Screen screen) {
+        Button fallback = null;
+        for (Object child : screen.children()) {
+            if (child instanceof Button) {
+                Button candidate = (Button) child;
+                if (CommonComponents.GUI_DONE.equals(candidate.getMessage())) {
+                    return candidate;
+                }
+                fallback = candidate;
+            }
+        }
+        return fallback;
+    }
+
+    private static List<Button> getButtons(Screen screen) {
         List<Button> buttons = new ArrayList<>();
-        for (AbstractWidget widget : widgets) {
-            if (widget instanceof Button) buttons.add((Button) widget);
+        for (Object child : screen.children()) {
+            if (child instanceof Button) buttons.add((Button) child);
         }
         return buttons;
     }

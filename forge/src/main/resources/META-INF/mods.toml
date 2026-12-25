@@ -1,5 +1,5 @@
 modLoader = "javafml"
-loaderVersion = "[36,)"
+loaderVersion = "[40,)"
 issueTrackerURL = "https://github.com/U15383319/resource-reload-guard-detent/issues"
 license = "MIT"
 
@@ -11,21 +11,22 @@ displayURL = "https://github.com/U15383319/resource-reload-guard-detent"
 authors = "U15383319"
 credits = "Based on Resource Reload Guard by LiquidCatMofu (MIT License)"
 logoFile = "resource_reload_guard.png"
+displayTest = "IGNORE_SERVER_VERSION"
 description = '''
 Guards expensive client resource reloads triggered by user actions.
-Minecraft 1.16.5 port based on Resource Reload Guard by LiquidCatMofu.
+Minecraft 1.18.2 port based on Resource Reload Guard by LiquidCatMofu.
 '''
 
 [[dependencies.resource_reload_guard]]
 modId = "forge"
 mandatory = true
-versionRange = "[36,)"
+versionRange = "[40,)"
 ordering = "NONE"
 side = "CLIENT"
 
 [[dependencies.resource_reload_guard]]
 modId = "minecraft"
 mandatory = true
-versionRange = "[1.16.5,1.17)"
+versionRange = "[1.18.2,1.19)"
 ordering = "NONE"
 side = "CLIENT"

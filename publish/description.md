@@ -1,10 +1,10 @@
 # Resource Reload Guard: Detent
 
-**Resource Reload Guard: Detent** is a lightweight, client-side **Minecraft 1.16.5** mod for **Fabric** and **Forge** that prevents accidental or unnecessary client resource reloads.
+**Resource Reload Guard: Detent** is a lightweight, client-side **Minecraft 1.16.5 & 1.18.2** mod for **Fabric** and **Forge** that prevents accidental or unnecessary client resource reloads.
 
 In large modded environments, triggering a resource reload can freeze the client for several minutes or cause out-of-memory crashes. Instead of modifying the reload pipeline itself, **Detent** places a safe confirmation lock ("detent") in front of known user-triggered reload actions—so you never start an expensive reload by mistake.
 
-> **Port Notice:** This project is an independent Minecraft 1.16.5 port based on [Resource Reload Guard](https://github.com/liquidcatmofu/Resource-Reload-Guard) by **LiquidCatMofu** (MIT License).
+> **Port Notice:** This project is an independent Minecraft 1.16.5 / 1.18.2 port based on [Resource Reload Guard](https://github.com/liquidcatmofu/Resource-Reload-Guard) by **LiquidCatMofu** (MIT License).
 
 ---
 
@@ -48,10 +48,10 @@ In large modded environments, triggering a resource reload can freeze the client
 
 ## Requirements
 
-- **Minecraft:** `1.16.5` (client-side only; safe to join vanilla or modded servers without installing on the server)
-- **Java:** Java 8 or newer (compatible with Java 8 and Java 11+ launchers)
-- **Fabric:** Fabric Loader `>=0.14.21` + [Fabric API](https://modrinth.com/mod/fabric-api) (`0.42.0+1.16`)
-- **Forge:** Forge `1.16.5-36.2.x`
+- **Minecraft:** `1.16.5` or `1.18.2` (client-side only; safe to join vanilla or modded servers without installing on the server)
+- **Java:** Java 8+ for `1.16.5` (compatible with Java 8 and Java 11+ launchers); Java 17+ for `1.18.2`
+- **Fabric:** Fabric Loader `>=0.14.21` + [Fabric API](https://modrinth.com/mod/fabric-api) (`0.42.0+1.16` for 1.16.5 / `0.77.0+1.18.2` for 1.18.2)
+- **Forge:** Forge `1.16.5-36.2.x` or `1.18.2-40.2.x`
 
 ---
 
@@ -94,5 +94,5 @@ Supported policy values: `"ALLOW"`, `"CONFIRM"`, `"BLOCK"`, and `"RESTART_ONLY"`
 ## Credits & License
 
 - Original mod: [Resource Reload Guard](https://github.com/liquidcatmofu/Resource-Reload-Guard) by **LiquidCatMofu** (Copyright © 2026 LiquidCatMofu)
-- 1.16.5 Port (`Resource Reload Guard: Detent`): **U15383319** ([GitHub](https://github.com/U15383319/resource-reload-guard-detent))
+- 1.16.5 & 1.18.2 Port (`Resource Reload Guard: Detent`): **U15383319** ([GitHub](https://github.com/U15383319/resource-reload-guard-detent))
 - License: **MIT License**

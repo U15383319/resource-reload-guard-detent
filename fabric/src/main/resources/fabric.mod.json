@@ -3,7 +3,7 @@
   "id": "resource_reload_guard",
   "version": "${version}",
   "name": "Resource Reload Guard: Detent",
-  "description": "Guards expensive client resource reloads triggered by user actions. Minecraft 1.16.5 port based on Resource Reload Guard by LiquidCatMofu.",
+  "description": "Guards expensive client resource reloads triggered by user actions. Minecraft 1.18.2 port based on Resource Reload Guard by LiquidCatMofu.",
   "authors": [
     "U15383319"
   ],
@@ -28,8 +28,8 @@
   ],
   "depends": {
     "fabricloader": ">=0.14.21",
-    "minecraft": "1.16.5",
-    "java": ">=8",
+    "minecraft": "~1.18.2",
+    "java": ">=17",
     "fabric": "*"
   }
 }

@@ -4,7 +4,7 @@
 
 # Resource Reload Guard: Detent
 
-**Resource Reload Guard: Detent** is a client-side Minecraft **1.16.5** mod (Fabric & Forge) ported from [liquidcatmofu/Resource-Reload-Guard](https://github.com/liquidcatmofu/Resource-Reload-Guard).
+**Resource Reload Guard: Detent** is a client-side Minecraft **1.18.2** mod (Fabric & Forge) ported from [liquidcatmofu/Resource-Reload-Guard](https://github.com/liquidcatmofu/Resource-Reload-Guard). (See the `1.16.5` branch for the Minecraft 1.16.5 version.)
 
 Reloading client resources can take several minutes in large modpacks and may cause long garbage-collection pauses, hangs, or crashes. This mod does not make resource loading faster. Instead, it acts as a mechanical detent on known user actions so an expensive reload does not begin accidentally or unnecessarily.
 
@@ -12,10 +12,10 @@ Repository: [U15383319/resource-reload-guard-detent](https://github.com/U1538331
 
 ## Supported environments
 
-Client-side only, targeting **Minecraft 1.16.5** (Java 8 bytecode — compatible with Java 8 and Java 11+ launchers):
+Client-side only, targeting **Minecraft 1.18.2** (Java 17):
 
-- **Fabric** (Fabric API `0.42.0+1.16` required)
-- **Forge** (`1.16.5-36.2.x`)
+- **Fabric** (Fabric API `0.77.0+1.18.2` required)
+- **Forge** (`1.18.2-40.2.x`)
 
 ## Features
 
@@ -94,13 +94,13 @@ Available policy values are `ALLOW`, `CONFIRM`, `BLOCK`, and `RESTART_ONLY`.
 
 ## Building & Testing
 
-Run Gradle with JDK 17 or 21 (artifacts compile targeting Java 8 bytecode):
+Run Gradle with JDK 17 or 21:
 
 ```powershell
 .\gradlew.bat clean build
 ```
 
-Run automated live client self-tests (requires a Java 11 toolchain):
+Run automated live client self-tests (requires a Java 17 toolchain):
 
 ```powershell
 .\gradlew.bat :fabric:runClientSelfTest
@@ -113,6 +113,6 @@ Release artifacts are generated in `fabric/build/libs` and `forge/build/libs`.
 
 Based on [Resource-Reload-Guard](https://github.com/liquidcatmofu/Resource-Reload-Guard) by [LiquidCatMofu](https://github.com/liquidcatmofu), Copyright © 2026 LiquidCatMofu.
 
-Minecraft 1.16.5 port (`Resource Reload Guard: Detent`) by [U15383319](https://github.com/U15383319).
+Minecraft 1.16.5 / 1.18.2 port (`Resource Reload Guard: Detent`) by [U15383319](https://github.com/U15383319).
 
 Licensed under the [MIT License](LICENSE).

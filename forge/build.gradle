@@ -17,7 +17,6 @@ loom {
     mods {
         resource_reload_guard {
             sourceSet sourceSets.main
-            sourceSet project(':common').sourceSets.main
         }
         resource_reload_guard_client_test {
             sourceSet sourceSets.clientTest
@@ -36,7 +35,7 @@ loom {
 
 tasks.matching { it.name == 'runClientSelfTest' }.configureEach {
     javaLauncher = javaToolchains.launcherFor {
-        languageVersion = JavaLanguageVersion.of(11)
+        languageVersion = JavaLanguageVersion.of(17)
     }
 }
 
