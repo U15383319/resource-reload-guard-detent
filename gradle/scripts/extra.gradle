@@ -1,0 +1,15 @@
+// Custom client self-test source set (never packaged into release JARs).
+sourceSets {
+    clientTest {
+        compileClasspath += main.compileClasspath + main.output
+        runtimeClasspath += main.runtimeClasspath + main.output
+    }
+}
+
+if (project.hasProperty('clientSelfTest')) {
+    tasks.named('runClient').configure {
+        dependsOn tasks.named('clientTestClasses')
+        classpath = classpath + sourceSets.clientTest.output
+        jvmArgs '-Dresource_reload_guard.selfTest=true'
+    }
+}

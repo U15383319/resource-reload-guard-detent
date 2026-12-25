@@ -1,0 +1,1 @@
+Guards F3+T, resource pack, language, and mipmap changes in Minecraft 1.12.2, 1.16.5 & 1.18.2 to prevent accidental client reloads.
