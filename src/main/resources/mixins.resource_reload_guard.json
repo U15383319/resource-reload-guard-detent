@@ -8,9 +8,9 @@
   "client": [
     "MinecraftMixin",
     "GuiScreenResourcePacksMixin",
+    "GuiLanguageMixin",
     "GuiLanguageListMixin",
     "accessor.GameSettingsAccessor",
-    "accessor.GuiLanguageAccessor",
     "accessor.GuiScreenResourcePacksAccessor"
   ],
   "mixins": [],

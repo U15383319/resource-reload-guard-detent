@@ -19,7 +19,7 @@ Repository: [U15383319/resource-reload-guard-detent](https://github.com/U1538331
 ## Features
 
 - **Resource packs (`GuiScreenResourcePacks`)**: Detects enabled, disabled, and reordered packs; skips reload when unchanged; supports **Back to editing**, **Discard changes**, **Apply on next launch**, and **Apply now**.
-- **Language (`GuiLanguage`)**: Intercepts 1.12.2's instant click-to-reload trap before `FMLClientHandler.refreshResources(LANGUAGES)` runs; skips clicking the already-active language; supports **Back to languages**, **Apply on next launch**, and **Apply now**.
+- **Language (`GuiLanguage`)**: Upgrades 1.12.2's instant click-to-reload list to modern select-first behavior — clicking a language row only highlights your pending selection, and the guard confirmation opens when clicking **Done** (skipping if unchanged; supports **Back to languages**, **Apply on next launch**, and **Apply now**).
 - **Mipmap levels (`GuiVideoSettings`)**: Detects mipmap changes before leaving Video Settings without directly mixing into `GuiVideoSettings` (safe alongside OptiFine 1.12.2); prevents Forge's automatic `needsBlockModelRefresh` reload until confirmed.
 - **F3+T (`Minecraft.processKeyF3`)**: Stops vanilla `refreshResources()` before it starts, shows loaded mod count and large-modpack warning, and requires delayed confirmation.
 - **Safety measures**: Dangerous buttons start disabled for the configured tick + monotonic-time delay, `Esc` always returns safely, and busy reloads block duplicate user requests.

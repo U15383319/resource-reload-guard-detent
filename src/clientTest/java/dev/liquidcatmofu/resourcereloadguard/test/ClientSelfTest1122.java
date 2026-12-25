@@ -104,7 +104,7 @@ public final class ClientSelfTest1122 {
             results.add("PASS: GuiScreenResourcePacks skip-unchanged, confirm, back, defer & discard");
 
             testLanguageSelectGuard(minecraft, mainMenu);
-            results.add("PASS: GuiLanguage skip-current, click-intercept confirm, back & defer");
+            results.add("PASS: GuiLanguage select-highlight, Done-button guard, back-restore, unchanged-skip & defer");
 
             testMipmapGuard(minecraft, mainMenu);
             results.add("PASS: GuiVideoSettings mipmap intercept, back-to-editing roundtrip, discard & defer");
@@ -237,6 +237,17 @@ public final class ClientSelfTest1122 {
         String origLang = minecraft.gameSettings.language;
         String origActiveCode = minecraft.getLanguageManager().getCurrentLanguage().getLanguageCode();
         try {
+            Method actionPerformed = GuiLanguage.class.getDeclaredMethod("actionPerformed", GuiButton.class);
+            actionPerformed.setAccessible(true);
+            GuiButton doneBtn = new GuiButton(6, 0, 0, "Done");
+
+            // 1. Clicking Done without changing language -> returns directly to MainMenu without guard.
+            GuiLanguage unchangedScreen = new GuiLanguage(mainMenu, minecraft.gameSettings, minecraft.getLanguageManager());
+            minecraft.displayGuiScreen(unchangedScreen);
+            actionPerformed.invoke(unchangedScreen, doneBtn);
+            check(minecraft.currentScreen == mainMenu, "Unchanged language Done must return directly to MainMenu");
+
+            // 2. Clicking a language row ONLY highlights pending selection (no reload, no guard popup yet).
             GuiLanguage langScreen = new GuiLanguage(mainMenu, minecraft.gameSettings, minecraft.getLanguageManager());
             minecraft.displayGuiScreen(langScreen);
 
@@ -250,15 +261,9 @@ public final class ClientSelfTest1122 {
 
             Method elementClicked = listObj.getClass().getDeclaredMethod("elementClicked", int.class, boolean.class, int.class, int.class);
             elementClicked.setAccessible(true);
+            Method isSelected = listObj.getClass().getDeclaredMethod("isSelected", int.class);
+            isSelected.setAccessible(true);
 
-            int currentIdx = codes.indexOf(origActiveCode);
-            check(currentIdx >= 0, "Expected current language in langCodeList");
-
-            // 1. Clicking already active language -> silently skipped, no guard, stays on GuiLanguage!
-            elementClicked.invoke(listObj, currentIdx, false, 0, 0);
-            check(minecraft.currentScreen == langScreen, "Clicking active language must not open guard");
-
-            // 2. Clicking another language -> opens ReloadGuardScreen!
             int targetIdx = -1;
             String targetCode = null;
             for (int i = 0; i < codes.size(); i++) {
@@ -270,20 +275,42 @@ public final class ClientSelfTest1122 {
             }
             check(targetIdx >= 0 && targetCode != null, "Expected another language besides " + origActiveCode);
 
+            // Simulate GuiSlot.handleMouseInput's back-to-back double elementClicked call in one click frame
+            // plus repeated Done -> Esc cycles to verify language NEVER switches without explicit confirmation.
             elementClicked.invoke(listObj, targetIdx, false, 0, 0);
-            check(minecraft.currentScreen instanceof ReloadGuardScreen, "Clicking different language must open ReloadGuardScreen");
+            elementClicked.invoke(listObj, targetIdx, false, 0, 0);
+            check(minecraft.currentScreen == langScreen, "Clicking a language item must stay on GuiLanguage (no popup until Done)");
+            check((Boolean) isSelected.invoke(listObj, targetIdx), "Clicked language row must be highlighted as selected");
+            check(origActiveCode.equals(minecraft.getLanguageManager().getCurrentLanguage().getLanguageCode()),
+                "Clicking a language item must not reload LanguageManager");
+
+            for (int repeat = 0; repeat < 3; repeat++) {
+                actionPerformed.invoke(langScreen, doneBtn);
+                check(minecraft.currentScreen instanceof ReloadGuardScreen, "Done must open ReloadGuardScreen on attempt " + repeat);
+                ((ReloadGuardScreen) minecraft.currentScreen).closeSafely(); // Simulate Esc
+                check(minecraft.currentScreen == langScreen, "Esc on ReloadGuardScreen must return to GuiLanguage");
+                check(origActiveCode.equals(minecraft.getLanguageManager().getCurrentLanguage().getLanguageCode()),
+                    "Repeated Done+Esc must never switch language");
+                check(origLang.equals(minecraft.gameSettings.language),
+                    "Repeated Done+Esc must never modify gameSettings.language");
+            }
+
+            // 3. Clicking Done with changed pending language -> opens ReloadGuardScreen!
+            actionPerformed.invoke(langScreen, doneBtn);
+            check(minecraft.currentScreen instanceof ReloadGuardScreen, "Clicking Done with changed language must open ReloadGuardScreen");
             ReloadGuardScreen guard = (ReloadGuardScreen) minecraft.currentScreen;
             check(guard.getGuardButtons().size() == 3, "Language guard should have 3 buttons");
             check(!guard.getGuardButtons().get(2).enabled, "Language Apply now must start disabled");
 
-            // Back to languages
+            // 4. Back to languages -> returns to GuiLanguage AND preserves highlighted pending language!
             guard.triggerButton(0);
             check(minecraft.currentScreen == langScreen, "Back should return to GuiLanguage");
+            Object listAfterBack = listField.get(langScreen);
+            check((Boolean) isSelected.invoke(listAfterBack, targetIdx), "Pending language highlight must survive Back to languages");
 
-            // Click again -> Apply on next launch
-            Object listObjAfterBack = listField.get(langScreen);
-            elementClicked.invoke(listObjAfterBack, targetIdx, false, 0, 0);
-            check(minecraft.currentScreen instanceof ReloadGuardScreen, "Second click should open ReloadGuardScreen");
+            // 5. Clicking Done again -> Apply on next launch!
+            actionPerformed.invoke(langScreen, doneBtn);
+            check(minecraft.currentScreen instanceof ReloadGuardScreen, "Second Done should open ReloadGuardScreen");
             ((ReloadGuardScreen) minecraft.currentScreen).triggerButton(1); // Apply on next launch
             check(minecraft.currentScreen == mainMenu, "Defer language should return to MainMenu");
             check(targetCode.equals(minecraft.gameSettings.language), "Defer must persist gameSettings.language");
