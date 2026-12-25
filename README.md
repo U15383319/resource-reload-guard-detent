@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/icon.svg" width="160" alt="Resource Reload Guard: Detent icon">
+  <img src="publish/logo.png" width="160" alt="Resource Reload Guard: Detent icon">
 </p>
 
 # Resource Reload Guard: Detent
